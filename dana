@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sharing the Planet: Learning Trail</title>
+<meta name="claude:search" content="An interactive Grade 3 lesson about pollution, deforestation, endangered and extinct animals, and caring for the planet. Six stages with tap-to-open explanations, short quizzes, stars and a final pledge. English with optional Arabic summaries.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e8f4f8;--card:#fff;--ink:#12324a;--mute:#52708a;--sea:#0b7a75;--on:#fff;--sun:#ffc53d;--line:#bddbe4;--ok:#d9f2d0;--no:#ffe0d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d2030;--card:#163247;--ink:#eaf5fa;--mute:#a6c3d4;--sea:#4fd1c5;--on:#08202a;--line:#2c5069;--ok:#245239;--no:#66332c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d2030;--card:#163247;--ink:#eaf5fa;--mute:#a6c3d4;--sea:#4fd1c5;--on:#08202a;--line:#2c5069;--ok:#245239;--no:#66332c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Nunito,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1,h2{font-family:"Baloo 2",sans-serif;line-height:1.2;margin:.3em 0}
+h1{font-size:1.7rem}
+nav{display:flex;justify-content:space-between;background:linear-gradient(var(--line),var(--line)) center/90% 4px no-repeat;margin:12px 0}
+button{font:800 1rem Nunito,sans-serif;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:disabled{cursor:default;opacity:.65}
+nav button{border-radius:50%;width:46px;height:46px;padding:0;font-size:1.3rem}
+nav button[aria-current]{background:var(--sun);border-color:var(--sun);transform:scale(1.15)}
+.box{background:var(--card);border-radius:20px;padding:16px;margin:12px 0}
+.tile{display:block;width:100%;text-align:left;margin:8px 0}
+.tile span{display:block;font-weight:500;color:var(--mute);margin-top:4px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.ok{background:var(--ok);opacity:1}.opt.no{background:var(--no);opacity:1}
+.go{background:var(--sea);border-color:var(--sea);color:var(--on)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ar{direction:rtl;text-align:right;color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>Sharing the Planet 🌍</h1>
+<div id="score"></div>
+<nav id="trail" aria-label="Stages"></nav>
+<div id="view"></div>
+</main>
+<script>
+// q: [question, correct, wrong, wrong]
+const S=[
+{i:"🌱",t:"Central idea",p:"The survival of living things depends on how well they adapt to changes in their environment. To adapt means to change in order to live in new conditions.",ar:"بقاء الكائنات الحية يعتمد على قدرتها على التكيف مع تغيرات بيئتها.",c:[["🐪 Camel","It stores fat in its hump to help it live in the desert."],["🐻‍❄️ Polar bear","Thick fur and fat keep it warm on the ice."],["🌵 Cactus","It saves water inside its thick stem."]],
+q:[["What does “adapt” mean?","Change to live in new conditions","Sleep all day","Stop eating"],["Living things survive when they…","adapt to changes","never move","stay the same"],["What helps a polar bear stay warm?","Thick fur and fat","A hump","Green leaves"]]},
+{i:"🏭",t:"Pollution",p:"Pollution happens when harmful things make our air, water or land dirty and unsafe. There are 4 types here.",ar:"التلوث يجعل الهواء أو الماء أو الأرض متسخة وغير آمنة، وله هنا ٤ أنواع: الهواء والماء والأرض والضوضاء.",c:[["💨 Air","Harmful gases and smoke, like car and factory smoke."],["🌊 Water","Harmful waste, like plastic in oceans and oil spills."],["🗑️ Land","Waste dirties the land, like littering and plastic."],["🔊 Noise","Loud unwanted sounds, like traffic and construction."]],
+q:[["An oil spill in the sea is…","water pollution","noise pollution","air pollution"],["Factory smoke causes…","air pollution","land pollution","noise pollution"],["Loud construction sounds are…","noise pollution","water pollution","land pollution"]]},
+{i:"🪓",t:"Deforestation",p:"Deforestation is the cutting down or clearing of many trees and forests.",ar:"إزالة الغابات هي قطع أو إزالة أعداد كبيرة من الأشجار.",c:[["🏠 Homes","Animals lose their homes and shelters."],["🍎 Food","Animals may struggle to find food."],["🌧️ Soil","Soil can become weak and wash away."],["⚠️ Danger","Some animals may become endangered or extinct."]],
+q:[["Deforestation means…","clearing many trees","planting many trees","cleaning a river"],["Without trees, soil can…","wash away","become stronger","turn into water"],["How does it affect animals?","They lose their homes","They get more food","Nothing changes"]]},
+{i:"🐅",t:"Endangered and extinct",p:"Endangered animals are in danger because very few are left. Extinct animals no longer exist anywhere on Earth.",ar:"المهدد بالانقراض: بقي منه عدد قليل جدًا. المنقرض: لم يعد موجودًا أبدًا.",c:[["🐢 Endangered","Tiger, sea turtle, giant panda."],["🦤 Extinct","Dodo, Tasmanian tiger, passenger pigeon."]],
+q:[["Which animal is extinct?","Dodo","Sea turtle","Giant panda"],["Which animal is endangered?","Tiger","Passenger pigeon","Tasmanian tiger"],["Extinct animals…","no longer exist","are only sleeping","are very common"]]},
+{i:"🌡️",t:"Causes",p:"Why do animals become endangered or extinct? Tap each cause.",ar:"الأسباب: فقدان الموطن، التلوث، الصيد، تغير المناخ، ونقص الغذاء.",c:[["🏗️ Habitat loss","Cutting trees or building on animal homes."],["🛢️ Pollution","Dirty water, air and land harm animals."],["🎯 Hunting","For their bodies, fur or other parts."],["🌡️ Climate change","Changes in weather and temperature affect habitats."],["🍂 Food loss","Animals cannot find enough food."]],
+q:[["Building on an animal’s home is…","habitat loss","recycling","hunting"],["Killing animals for their fur is…","hunting","climate change","food loss"],["Changes in temperature are part of…","climate change","noise pollution","littering"]]},
+{i:"♻️",t:"Responsibility",p:"We are responsible for protecting living things and their habitats. Small actions help.",ar:"نحن مسؤولون عن حماية الكائنات الحية ومواطنها، والأفعال الصغيرة تساعد.",c:[["♻️ Reduce, reuse, recycle","Make less waste and recycle."],["🧹 Keep places clean","Never litter; help clean parks and beaches."],["🌳 Plant trees","Protect forests and habitats."],["🐾 Protect animals","Respect animals and their homes."],["💧 Save water","Use water wisely."],["📢 Spread awareness","Teach others why it matters."]],
+q:[["What should you do with an empty bottle?","Recycle it","Throw it in the sea","Leave it on the grass"],["Which saves water?","Turning off the tap","Leaving the tap open","Washing one sock at a time"],["Which helps forests?","Planting trees","Cutting more trees","Littering"]]}];
+let cur=0,done=S.map(s=>s.q.map(()=>null)),order=S.map(s=>s.q.map(()=>[1,2,3].sort(()=>Math.random()-.5)));
+const $=id=>document.getElementById(id);
+const complete=i=>done[i].every(x=>x!==null);
+function el(tag,cls,text,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;if(parent)parent.append(e);return e}
+function say(t){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}
+function stars(){return done.flat().filter(x=>x===true).length}
+function head(){
+$("score").textContent="⭐ "+stars()+" / "+done.flat().length;
+const n=$("trail");n.innerHTML="";
+[...S,{i:"🏆",t:"Pledge"}].forEach((s,i)=>{const b=el("button","",i<S.length&&complete(i)?"✅":s.i,n);b.title=s.t;b.setAttribute("aria-label",s.t);if(i===cur)b.setAttribute("aria-current","step");b.disabled=i>0&&!complete(i-1);b.onclick=()=>go(i)})}
+function go(i){cur=i;render();scrollTo(0,0)}
+function render(){
+head();const v=$("view");v.innerHTML="";
+if(cur===S.length){const b=el("div","box","",v);el("h2","","🏆 My responsibility pledge",b);
+const p="I am a responsible learner. I will protect living things, keep my environment clean, reduce waste, and care for our planet. My actions today can make a better tomorrow!";el("p","",p,b);
+el("p","","You earned "+stars()+" of "+done.flat().length+" stars.",b);
+const r=el("div","row","",b);el("button","","🔊 Listen",r).onclick=()=>say(p);
+el("button","go","I promise 🤝",r).onclick=e=>{e.target.textContent="🌍 Thank you, planet hero!";e.target.disabled=true};
+el("button","","Play again",r).onclick=()=>{done=S.map(s=>s.q.map(()=>null));go(0)};return}
+const s=S[cur],b=el("div","box","",v);
+el("h2","",s.i+" "+s.t,b);el("p","",s.p,b);
+const r=el("div","row","",b);el("button","","🔊 Listen",r).onclick=()=>say(s.p);
+const a=el("p","ar",s.ar);a.lang="ar";a.hidden=true;el("button","","شرح بالعربي",r).onclick=()=>a.hidden=!a.hidden;b.append(a);
+el("p","","Tap each card to discover:",b);
+s.c.forEach(c=>{const t=el("button","tile",c[0],b);t.setAttribute("aria-expanded","false");t.onclick=()=>{const x=t.querySelector("span");if(x){x.remove();t.setAttribute("aria-expanded","false")}else{el("span","",c[1],t);t.setAttribute("aria-expanded","true");say(c[1])}}});
+const next=el("button","go",cur===S.length-1?"See my pledge":"Next stage");
+s.q.forEach((q,n)=>{const box=el("div","box","",v);el("h2","",(n+1)+". "+q[0],box);const fb=el("p","","");fb.setAttribute("role","status");
+const btns=order[cur][n].map(k=>{const o=el("button","opt",q[k],box);o.onclick=()=>{done[cur][n]=k===1;mark();head();next.disabled=!complete(cur)};return[o,k]});box.append(fb);
+function mark(){const d=done[cur][n];if(d===null)return;btns.forEach(([o,k])=>{o.disabled=true;if(k===1)o.classList.add("ok")});fb.textContent=d?"⭐ Great job!":"Good try! The green answer is correct."
+}
+// highlight the chosen wrong answer
+btns.forEach(([o,k])=>o.addEventListener("click",()=>{if(k!==1)o.classList.add("no")}));mark()});
+next.disabled=!complete(cur);next.onclick=()=>go(cur+1);v.append(next)}
+render();
+</script>
+</body>
+</html>
